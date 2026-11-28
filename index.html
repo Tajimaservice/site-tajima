@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tajima Service</title>
-<meta name="description" content="Tajima Service – Reparos e Reformas em São Paulo. Pintura, tratamento de mofo e infiltração, reparos elétricos e hidráulicos, reformas, projetos 3D e manutenção predial. Agende uma visita técnica pelo WhatsApp.">
+<meta name="description" content="Tajima Service – Reparos e Reformas em São Paulo e Grande SP. Pintura, tratamento de mofo e infiltração, reparos elétricos e hidráulicos, reformas, projetos 3D e manutenção predial. Agende uma visita técnica pelo WhatsApp.">
 <meta property="og:title" content="Tajima Service – Reparos e Reformas">
-<meta property="og:description" content="Pintura, reparos e reformas em São Paulo. Agende sua visita técnica pelo WhatsApp.">
+<meta property="og:description" content="Pintura, reparos e reformas em São Paulo e Grande SP. Agende sua visita técnica pelo WhatsApp.">
 <meta property="og:image" content="https://www.tajimaservice.com.br/img/logo.jpg">
 <meta property="og:url" content="https://www.tajimaservice.com.br/">
 <link rel="canonical" href="https://www.tajimaservice.com.br/">
@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tajima Service – Reparos e Reformas","telephone":"+55 11 97785-3860","email":"tajimaservice@outlook.com","areaServed":"São Paulo - SP","sameAs":["https://www.instagram.com/tajimaservice/"],"image":"https://www.tajimaservice.com.br/img/logo.jpg","url":"https://www.tajimaservice.com.br/"}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tajima Service – Reparos e Reformas","telephone":"+55 11 97785-3860","email":"tajimaservice@outlook.com","areaServed":["São Paulo - SP","Grande São Paulo"],"paymentAccepted":"Pix, dinheiro, cartão de débito e crédito","sameAs":["https://www.instagram.com/tajimaservice/"],"image":"https://www.tajimaservice.com.br/img/logo.jpg","url":"https://www.tajimaservice.com.br/"}
 </script>
 <style>
 /* VOICE occasion: a trade business site, confident and practical
@@ -57,7 +57,7 @@ nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
 nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 10px;border-radius:8px;color:var(--soft)}
 nav a:hover{color:var(--ink);background:var(--card)}
 .bar .btn{min-height:44px;padding:0 16px;font-size:15px}
-@media(max-width:900px){nav{display:none}.bar .btn{margin-left:auto}}
+@media(max-width:1080px){nav{display:none}.bar .btn{margin-left:auto}}
 /* hero */
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0 auto 0 -10%;width:46%;background:var(--sky);transform:skewX(-20deg);opacity:.16}
@@ -180,6 +180,14 @@ textarea{min-height:96px;resize:vertical}
 .ok p{margin-bottom:10px}
 .ok a{font-weight:800;color:var(--sky)}
 /* skills + footer */
+.faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+@media(max-width:900px){.faq{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.faq{grid-template-columns:minmax(0,1fr)}}
+.faq .q{border:1.5px solid var(--line);border-top:6px solid var(--sky);border-radius:14px;background:var(--card);padding:18px}
+.faq .q:nth-child(3n+2){border-top-color:var(--navy)}
+.faq .q:nth-child(3n){border-top-color:var(--sun)}
+.faq h3{font-size:17.5px;margin-bottom:6px}
+.faq p{color:var(--soft);font-size:15.5px}
 .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .skills span{border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:15px}
 footer{background:#050b22;color:#c3cde6;font-size:15px}
@@ -204,7 +212,7 @@ footer p{margin-bottom:4px}
   <div class="bar">
     <a class="logo" href="#inicio" aria-label="Tajima Service – início"><img src="img/logo.jpg" alt="Tajima Service – Reparos e Reformas" width="58" height="46"></a>
     <nav aria-label="Seções">
-      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab" hidden>Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#empresas">Empresas</a><a href="#agendar">Agendar</a>
+      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab" hidden>Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#empresas">Empresas</a>
     </nav>
     <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita</a>
   </div>
@@ -212,7 +220,7 @@ footer p{margin-bottom:4px}
 
 <section class="band hero" id="inicio">
   <div class="wrap">
-    <h1>Pintura, reparos e reformas em São Paulo</h1>
+    <h1>Pintura, reparos e reformas em São Paulo e Grande SP</h1>
     <p class="lead">Da visita técnica à entrega da obra, com capricho em cada detalhe. Escolha o dia da visita aqui no site e o pedido chega direto no nosso WhatsApp.</p>
     <div class="ctas">
       <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita técnica</a>
@@ -259,9 +267,23 @@ footer p{margin-bottom:4px}
     <h2>Como funciona</h2>
     <div class="steps">
       <div class="step"><div class="n">1</div><h3>Agende ou mande fotos</h3><p>Escolha o dia da visita aqui no site ou mande fotos e medidas pelo WhatsApp.</p></div>
-      <div class="step"><div class="n">2</div><h3>Visita técnica</h3><p>Vamos até o local, avaliamos o serviço e tiramos as medidas.</p></div>
-      <div class="step"><div class="n">3</div><h3>Orçamento em PDF</h3><p>Você recebe um orçamento detalhado, com o que está incluso e o prazo.</p></div>
+      <div class="step"><div class="n">2</div><h3>Visita técnica</h3><p>Vamos até o local, avaliamos o serviço e tiramos as medidas. A visita custa R$ 100 e é descontada se você fechar o serviço.</p></div>
+      <div class="step"><div class="n">3</div><h3>Orçamento em PDF</h3><p>Você recebe um orçamento detalhado, com o que está incluso e o prazo. Ele vale por 30 dias.</p></div>
       <div class="step"><div class="n">4</div><h3>Aprovou? Agendamos</h3><p>Marcamos a data de início e cuidamos da obra até a entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="duvidas">
+  <div class="wrap">
+    <h2>Bom saber</h2>
+    <div class="faq">
+      <div class="q"><h3>Quais regiões vocês atendem?</h3><p>Toda a cidade de São Paulo e a Grande São Paulo. Se tiver dúvida sobre o seu endereço, chame no WhatsApp.</p></div>
+      <div class="q"><h3>A visita técnica é cobrada?</h3><p>Sim, a visita custa R$ 100. Se você fechar o serviço, esse valor é descontado do total.</p></div>
+      <div class="q"><h3>Por quanto tempo vale o orçamento?</h3><p>30 dias a partir da data em que você recebe o PDF.</p></div>
+      <div class="q"><h3>Quem compra o material?</h3><p>Como preferir. Podemos fornecer o material, já incluso no orçamento, ou você compra e paga só a mão de obra.</p></div>
+      <div class="q"><h3>Quais as formas de pagamento?</h3><p>Pix, dinheiro e cartão de débito ou crédito, com opção de parcelar no cartão.</p></div>
+      <div class="q"><h3>Vocês emitem nota fiscal?</h3><p>Sim. É só pedir na hora de fechar o serviço.</p></div>
     </div>
   </div>
 </section>
@@ -302,7 +324,7 @@ footer p{margin-bottom:4px}
         <div class="lbl">Estimativa</div>
         <div class="big" id="cTot">R$ 0,00</div>
         <p id="cNota">Adicione um ou mais serviços.</p>
-        <p style="margin-top:10px">Valores com material e mão de obra, pela nossa tabela. Podem mudar conforme o estado das paredes, o acesso e o acabamento escolhido.</p>
+        <p style="margin-top:10px">Valores com material e mão de obra, pela nossa tabela. Se preferir comprar o material, cobramos só a mão de obra. Os valores podem mudar conforme o estado das paredes, o acesso e o acabamento escolhido.</p>
         <button type="button" class="btn sun" id="cAg">Agendar visita com esta estimativa</button>
       </div>
     </div>
@@ -331,6 +353,7 @@ footer p{margin-bottom:4px}
         <div class="times" id="times"></div>
         <p class="hint" id="hint">Segunda a sexta, das 8h às 17h. Sábado, só de manhã.</p>
         <div class="sum" aria-live="polite"><dl id="sum"></dl></div>
+        <p class="hint">A visita técnica custa R$ 100 e é descontada do serviço se você fechar. Atendemos São Paulo e Grande SP.</p>
         <input type="text" id="site" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <a class="btn zap send" id="send" href="https://wa.me/5511977853860" target="_blank" rel="noopener"><svg><use href="#zap"/></svg><span id="sendTxt">Enviar pedido pelo WhatsApp</span></a>
         <p class="err" id="err" role="alert"></p>
@@ -355,7 +378,8 @@ footer p{margin-bottom:4px}
       <h3>Tajima Service – Reparos e Reformas</h3>
       <p>Marcelo Yukio Tajima</p>
       <p>CNPJ 61.324.138/0001-30</p>
-      <p>São Paulo – SP</p>
+      <p>São Paulo e Grande SP</p>
+      <p>Pix, dinheiro e cartão · Nota fiscal a pedido</p>
     </div>
     <div>
       <h3>Contato</h3>
