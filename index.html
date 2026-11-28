@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tajima Service</title>
-<meta name="description" content="Tajima Service – Reparos e Reformas em São Paulo e Grande SP. Pintura, tratamento de mofo e infiltração, reparos elétricos e hidráulicos, reformas, projetos 3D e manutenção predial. Agende uma visita técnica pelo WhatsApp.">
+<meta name="description" content="Tajima Service – Reparos e Reformas em São Paulo e Grande SP. Pintura residencial e comercial, reformas e drywall, marido de aluguel, elétrica e hidráulica, ar-condicionado, câmeras e alarmes. Agende uma visita técnica pelo WhatsApp.">
 <meta property="og:title" content="Tajima Service – Reparos e Reformas">
 <meta property="og:description" content="Pintura, reparos e reformas em São Paulo e Grande SP. Agende sua visita técnica pelo WhatsApp.">
 <meta property="og:image" content="https://www.tajimaservice.com.br/img/logo.jpg">
@@ -117,9 +117,14 @@ nav a:hover{color:var(--ink);background:var(--card)}
 .par .dup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;background:var(--line)}
 .par .ph{position:relative;margin:0}
 .par img,.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;display:block}
+#hA,#hD{cursor:zoom-in}
 .par .tag{left:8px;top:8px;font-size:14px;padding:4px 10px}
 .par figcaption,.gal figcaption{padding:12px 16px;font-size:15px;color:var(--soft)}
+.mais{margin-top:26px;text-align:center}
+.btn.linha{border-color:light-dark(var(--navy),var(--sky));color:var(--ink);background:transparent}
+.btn.linha:hover{background:var(--card)}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:22px}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gal figcaption{padding:8px 10px;font-size:13.5px}}
 .gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
 dialog#zoom{border:0;padding:0;background:transparent;max-width:min(96vw,1200px);max-height:94vh}
 dialog#zoom::backdrop{background:rgba(5,11,34,.86)}
@@ -212,7 +217,7 @@ footer p{margin-bottom:4px}
   <div class="bar">
     <a class="logo" href="#inicio" aria-label="Tajima Service – início"><img src="img/logo.jpg" alt="Tajima Service – Reparos e Reformas" width="58" height="46"></a>
     <nav aria-label="Seções">
-      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab" hidden>Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#empresas">Empresas</a>
+      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab">Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#empresas">Empresas</a>
     </nav>
     <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita</a>
   </div>
@@ -227,8 +232,8 @@ footer p{margin-bottom:4px}
       <a class="btn ghost" id="zapHero" href="https://wa.me/5511977853860" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a>
     </div>
     <div class="pair">
-      <figure><img id="hA" src="img/antes.jpg" alt="Quarto com mofo e manchas nas paredes e no teto, antes do serviço" width="1072" height="670"><span class="tag a">Antes</span></figure>
-      <figure><img id="hD" src="img/depois.jpg" alt="O mesmo quarto depois do tratamento do mofo e da pintura nova" width="1072" height="670"><span class="tag d">Depois</span></figure>
+      <figure><img id="hA" data-z="img/antes.jpg" data-l="Antes – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/antes.jpg" alt="Quarto com mofo e manchas nas paredes e no teto, antes do serviço" width="1072" height="670"><span class="tag a">Antes</span></figure>
+      <figure><img id="hD" data-z="img/depois.jpg" data-l="Depois – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/depois.jpg" alt="O mesmo quarto depois do tratamento do mofo e da pintura nova" width="1072" height="670"><span class="tag d">Depois</span></figure>
     </div>
     <p class="cap" id="hCap">Tratamento de mofo, correção das paredes e pintura completa de um quarto.</p>
   </div>
@@ -242,12 +247,13 @@ footer p{margin-bottom:4px}
   </div>
 </section>
 
-<section class="band" id="trabalhos" hidden>
+<section class="band" id="trabalhos">
   <div class="wrap">
     <h2>Trabalhos realizados</h2>
     <p class="lead">Fotos das nossas obras. Toque em uma foto para ver maior.</p>
     <div class="pares" id="pares"></div>
     <div class="gal" id="gal"></div>
+    <div class="mais"><button type="button" class="btn linha" id="verTodas" hidden></button></div>
   </div>
 </section>
 
@@ -324,7 +330,7 @@ footer p{margin-bottom:4px}
         <div class="lbl">Estimativa</div>
         <div class="big" id="cTot">R$ 0,00</div>
         <p id="cNota">Adicione um ou mais serviços.</p>
-        <p style="margin-top:10px">Valores com material e mão de obra, pela nossa tabela. Se preferir comprar o material, cobramos só a mão de obra. Os valores podem mudar conforme o estado das paredes, o acesso e o acabamento escolhido.</p>
+        <p style="margin-top:10px">Valores só de mão de obra, pela nossa tabela. Os valores podem mudar conforme o estado das paredes, o acesso e o acabamento escolhido.</p>
         <button type="button" class="btn sun" id="cAg">Agendar visita com esta estimativa</button>
       </div>
     </div>
@@ -420,17 +426,27 @@ const ICON = {
   cubo:'<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',
   predio:'<path d="M5 21V4h9v17M14 9h5v12M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/>',
   piso:'<path d="M4 4h16v16H4zM4 12h16M12 4v16"/>',
-  ferramenta:'<path d="M4 20l7-7M14 4l6 6-4 4-6-6zM9 9l6 6"/>'
+  ferramenta:'<path d="M4 20l7-7M14 4l6 6-4 4-6-6zM9 9l6 6"/>',
+  neve:'<rect x="3" y="5" width="18" height="8" rx="2"/><path d="M7 10h10M8 17v3M12 16v4M16 17v3"/>',
+  escudo:'<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'
 };
+// ícone pelo nome, para serviços cadastrados sem um ícone próprio
+function iconeDe(s){
+  if (ICON[s.ic] && s.ic !== 'ferramenta') return ICON[s.ic];
+  const t = (s.n + ' ' + s.d).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  if (/ar.condicionado|split|climatiz/.test(t)) return ICON.neve;
+  if (/seguranca|camera|alarme|cftv/.test(t)) return ICON.escudo;
+  return ICON[s.ic] || ICON.ferramenta;
+}
 const CORES = ['#0b8fda','#111111','#0b1f5c'];
 // serviços de reserva (usados se o assistente estiver fora do ar)
 let SVCS = [
-  {n:'Pintura', d:'Paredes, tetos e portas, com correção de massa, lixamento e acabamento caprichado.', ic:'rolo'},
-  {n:'Mofo e infiltração', d:'Encontramos a causa, tratamos a parede e refazemos a pintura para o mofo não voltar.', ic:'gota'},
-  {n:'Reparos elétricos e hidráulicos', d:'Tomadas, disjuntores, chuveiros, vazamentos e consertos do dia a dia.', ic:'chave'},
-  {n:'Reformas', d:'Demolição e retirada de entulho, drywall, forro, pisos, portas e acabamentos.', ic:'casa'},
-  {n:'Projeto 3D', d:'Imagens realistas do ambiente para aprovar layout, materiais e cores antes da obra.', ic:'cubo'},
-  {n:'Manutenção predial (empresa/condomínio)', d:'Elétrica, SPDA, hidráulica, telhados, regularização para AVCB e manutenção preventiva.', ic:'predio'}
+  {n:'Pintura', d:'Residencial e comercial (interna e externa).', ic:'rolo'},
+  {n:'Reformas e drywall', d:'Reformas gerais e montagens em drywall.', ic:'casa'},
+  {n:'Marido de aluguel', d:'Pequenos reparos e manutenções gerais.', ic:'ferramenta'},
+  {n:'Elétrica e hidráulica', d:'Instalações, manutenções e reparos.', ic:'chave'},
+  {n:'Ar-condicionado', d:'Instalação, limpeza e manutenção.', ic:'neve'},
+  {n:'Segurança', d:'Instalação e manutenção de câmeras e alarmes.', ic:'escudo'}
 ];
 const TIPOS = ['Casa','Apartamento','Comércio','Condomínio'];
 const $ = s => document.querySelector(s);
@@ -445,7 +461,7 @@ const st = {tipo:'Casa', dia:null, hora:null, modo: API ? 'carregando' : 'simple
 let dias = [];          // [{d: Date, horas: ['08:00', ...]}]
 
 function renderServicos(){
-  $('#svcGrid').innerHTML = SVCS.map((s,k) => `<article class="svc"><div class="ico" style="background:${CORES[k % 3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[s.ic] || ICON.ferramenta}</svg></div><h3>${esc(s.n.replace(' (empresa/condomínio)',''))}</h3><p>${esc(s.d)}</p><button type="button" data-svc="${esc(s.n)}">Agendar visita →</button></article>`).join('');
+  $('#svcGrid').innerHTML = SVCS.map((s,k) => `<article class="svc"><div class="ico" style="background:${CORES[k % 3]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${iconeDe(s)}</svg></div><h3>${esc(s.n.replace(' (empresa/condomínio)',''))}</h3><p>${esc(s.d)}</p><button type="button" data-svc="${esc(s.n)}">Agendar visita →</button></article>`).join('');
   const atual = $('#svc').value;
   $('#svc').innerHTML = '<option value="">Escolha o serviço</option>' + SVCS.map(s => `<option>${esc(s.n)}</option>`).join('') + '<option>Outro</option>';
   if (atual) escolherServico(atual);
@@ -592,7 +608,7 @@ async function carregarCalc(){
   if (!API) return;
   try {
     const r = await fetch(API + '/api/catalogo/publico'); if (!r.ok) return;
-    CAT = ((await r.json()).itens || []).map(x => ({codigo:String(x.codigo), servico:String(x.servico), unidade:String(x.unidade), preco:+x.preco||0})).filter(x => x.preco > 0);
+    CAT = ((await r.json()).itens || []).map(x => ({codigo:String(x.codigo), servico:String(x.servico), unidade:String(x.unidade), preco:+(x.mao_de_obra ?? x.preco)||0})).filter(x => x.preco > 0); // só mão de obra
     if (!CAT.length) return;
     $('#cSvc').innerHTML = CAT.map((c,i) => `<option value="${i}">${esc(c.servico)}</option>`).join('');
     $('#cUn').textContent = CAT[0].unidade;
@@ -613,7 +629,7 @@ $('#cLista').addEventListener('click', e => { const b = e.target.closest('[data-
 $('#cAg').addEventListener('click', () => {
   if (est.length) {
     const tot = est.reduce((s,e) => s + e.qtd*e.preco, 0);
-    $('#obs').value = 'Estimativa pelo site: ' + est.map(e => `${e.servico} ${String(e.qtd).replace('.',',')} ${e.unidade}`).join('; ') + ` (aprox. ${brl(tot)})`;
+    $('#obs').value = 'Estimativa pelo site: ' + est.map(e => `${e.servico} ${String(e.qtd).replace('.',',')} ${e.unidade}`).join('; ') + ` (mão de obra aprox. ${brl(tot)})`;
     if (!$('#svc').value) escolherServico(SVC_DE(est[0].codigo));
     update();
   }
@@ -622,7 +638,29 @@ $('#cAg').addEventListener('click', () => {
 });
 
 /* ----- fotos e serviços que o Marcelo publica pelo assistente ----- */
-const abs = u => /^https?:/.test(u) ? u : API + u;
+const abs = u => /^(https?:|img\/)/.test(u) ? u : API + u;
+// trabalho que já vem no site; some quando houver fotos publicadas pelo assistente
+const PAR_SITE = {antes:'img/antes.jpg', depois:'img/depois.jpg', legenda:'Tratamento de mofo, correção das paredes e pintura completa de um quarto.'};
+// na página ficam só os trabalhos mais recentes; o botão "Ver todas" mostra o resto
+const TRAB = {pares:[], gal:[], tudo:false};
+const limites = () => matchMedia('(max-width:760px)').matches ? {p:2, g:4} : {p:4, g:8};
+function renderTrabalhos(pares, gal){ TRAB.pares = pares; TRAB.gal = gal; TRAB.tudo = false; desenharTrabalhos(); }
+function desenharTrabalhos(){
+  const L = limites(), pares = TRAB.tudo ? TRAB.pares : TRAB.pares.slice(0, L.p), gal = TRAB.tudo ? TRAB.gal : TRAB.gal.slice(0, L.g);
+  $('#pares').innerHTML = pares.map(p => `<figure class="par"><div class="dup"><div class="ph"><img src="${esc(abs(p.antes))}" alt="Antes: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.antes))}" data-l="Antes – ${esc(p.legenda || '')}"><span class="tag a">Antes</span></div><div class="ph"><img src="${esc(abs(p.depois))}" alt="Depois: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.depois))}" data-l="Depois – ${esc(p.legenda || '')}"><span class="tag d">Depois</span></div></div>${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure>`).join('');
+  $('#gal').innerHTML = gal.map(g => `<figure><img src="${esc(abs(g.foto))}" alt="${esc(g.legenda || 'Trabalho realizado')}" loading="lazy" data-z="${esc(abs(g.foto))}" data-l="${esc(g.legenda || '')}">${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}</figure>`).join('');
+  $('#pares').hidden = !pares.length; $('#gal').hidden = !gal.length;
+  const escondidas = TRAB.pares.length - Math.min(TRAB.pares.length, L.p) + TRAB.gal.length - Math.min(TRAB.gal.length, L.g);
+  const b = $('#verTodas');
+  b.hidden = !escondidas;
+  b.textContent = TRAB.tudo ? 'Mostrar menos' : `Ver todas as fotos (+${escondidas})`;
+  b.setAttribute('aria-expanded', TRAB.tudo);
+}
+$('#verTodas').addEventListener('click', () => {
+  TRAB.tudo = !TRAB.tudo; desenharTrabalhos();
+  if (!TRAB.tudo) $('#trabalhos').scrollIntoView();
+});
+renderTrabalhos([PAR_SITE], []);
 async function carregarSite(){
   if (!API) return;
   try {
@@ -635,14 +673,11 @@ async function carregarSite(){
       const p = pares[0];
       $('#hA').src = abs(p.antes); $('#hD').src = abs(p.depois);
       $('#hA').alt = 'Antes: ' + (p.legenda || 'obra'); $('#hD').alt = 'Depois: ' + (p.legenda || 'obra');
+      $('#hA').dataset.z = abs(p.antes); $('#hD').dataset.z = abs(p.depois);
+      $('#hA').dataset.l = 'Antes – ' + (p.legenda || ''); $('#hD').dataset.l = 'Depois – ' + (p.legenda || '');
       if (p.legenda) $('#hCap').textContent = p.legenda;
     }
-    const resto = pares.slice(1);
-    $('#pares').innerHTML = resto.map(p => `<figure class="par"><div class="dup"><div class="ph"><img src="${esc(abs(p.antes))}" alt="Antes: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.antes))}" data-l="Antes – ${esc(p.legenda || '')}"><span class="tag a">Antes</span></div><div class="ph"><img src="${esc(abs(p.depois))}" alt="Depois: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.depois))}" data-l="Depois – ${esc(p.legenda || '')}"><span class="tag d">Depois</span></div></div>${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure>`).join('');
-    $('#gal').innerHTML = gal.map(g => `<figure><img src="${esc(abs(g.foto))}" alt="${esc(g.legenda || 'Trabalho realizado')}" loading="lazy" data-z="${esc(abs(g.foto))}" data-l="${esc(g.legenda || '')}">${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}</figure>`).join('');
-    $('#pares').hidden = !resto.length; $('#gal').hidden = !gal.length;
-    const tem = resto.length + gal.length > 0;
-    $('#trabalhos').hidden = !tem; $('#navTrab').hidden = !tem;
+    if (pares.length || gal.length) renderTrabalhos(pares.length ? pares : [PAR_SITE], gal);
   } catch (e) {}
 }
 document.addEventListener('click', e => {
