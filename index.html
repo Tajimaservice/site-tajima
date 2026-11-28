@@ -130,6 +130,12 @@ dialog#zoom{border:0;padding:0;background:transparent;max-width:min(96vw,1200px)
 dialog#zoom::backdrop{background:rgba(5,11,34,.86)}
 #zoom img{max-width:100%;max-height:84vh;display:block;border-radius:12px;margin:0 auto}
 #zoom p{color:#fff;text-align:center;margin-top:10px;font-weight:600}
+.zNav{position:fixed;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0b1f5c;font-size:34px;line-height:1;padding-bottom:4px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.zNav:hover{background:#fff}
+.zNav:focus-visible,#zFechar:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+#zAnt{left:14px} #zProx{right:14px}
+@media(max-width:600px){.zNav{top:auto;bottom:18px;transform:none;width:48px;height:48px}#zAnt{left:calc(50% - 64px)}#zProx{right:calc(50% - 64px)}#zoom img{max-height:74vh}}
+#zCont{color:rgba(255,255,255,.75);font-size:14px;margin-top:2px}
 #zFechar{position:fixed;top:14px;right:14px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#0b1f5c;font-size:20px;cursor:pointer}
 /* estimativa */
 .calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
@@ -396,7 +402,7 @@ footer p{margin-bottom:4px}
   </div>
 </footer>
 
-<dialog id="zoom" aria-label="Foto ampliada"><button type="button" id="zFechar" aria-label="Fechar">✕</button><img id="zImg" alt=""><p id="zLeg"></p></dialog>
+<dialog id="zoom" aria-label="Foto ampliada"><button type="button" id="zFechar" aria-label="Fechar">✕</button><button type="button" class="zNav" id="zAnt" aria-label="Foto anterior">‹</button><button type="button" class="zNav" id="zProx" aria-label="Próxima foto">›</button><img id="zImg" alt=""><p id="zLeg"></p><p id="zCont"></p></dialog>
 
 <a class="fab" href="https://wa.me/5511977853860" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg style="color:#fff"><use href="#zap"/></svg></a>
 
@@ -647,8 +653,9 @@ const limites = () => matchMedia('(max-width:760px)').matches ? {p:2, g:4} : {p:
 function renderTrabalhos(pares, gal){ TRAB.pares = pares; TRAB.gal = gal; TRAB.tudo = false; desenharTrabalhos(); }
 function desenharTrabalhos(){
   const L = limites(), pares = TRAB.tudo ? TRAB.pares : TRAB.pares.slice(0, L.p), gal = TRAB.tudo ? TRAB.gal : TRAB.gal.slice(0, L.g);
-  $('#pares').innerHTML = pares.map(p => `<figure class="par"><div class="dup"><div class="ph"><img src="${esc(abs(p.antes))}" alt="Antes: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.antes))}" data-l="Antes – ${esc(p.legenda || '')}"><span class="tag a">Antes</span></div><div class="ph"><img src="${esc(abs(p.depois))}" alt="Depois: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.depois))}" data-l="Depois – ${esc(p.legenda || '')}"><span class="tag d">Depois</span></div></div>${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure>`).join('');
-  $('#gal').innerHTML = gal.map(g => `<figure><img src="${esc(abs(g.foto))}" alt="${esc(g.legenda || 'Trabalho realizado')}" loading="lazy" data-z="${esc(abs(g.foto))}" data-l="${esc(g.legenda || '')}">${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}</figure>`).join('');
+  $('#pares').innerHTML = pares.map((p, i) => `<figure class="par"><div class="dup"><div class="ph"><img src="${esc(abs(p.antes))}" alt="Antes: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.antes))}" data-i="${2*i}" data-l="Antes – ${esc(p.legenda || '')}"><span class="tag a">Antes</span></div><div class="ph"><img src="${esc(abs(p.depois))}" alt="Depois: ${esc(p.legenda || '')}" loading="lazy" data-z="${esc(abs(p.depois))}" data-i="${2*i+1}" data-l="Depois – ${esc(p.legenda || '')}"><span class="tag d">Depois</span></div></div>${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure>`).join('');
+  const base = 2 * TRAB.pares.length;
+  $('#gal').innerHTML = gal.map((g, i) => `<figure><img src="${esc(abs(g.foto))}" alt="${esc(g.legenda || 'Trabalho realizado')}" loading="lazy" data-z="${esc(abs(g.foto))}" data-i="${base+i}" data-l="${esc(g.legenda || '')}">${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}</figure>`).join('');
   $('#pares').hidden = !pares.length; $('#gal').hidden = !gal.length;
   const escondidas = TRAB.pares.length - Math.min(TRAB.pares.length, L.p) + TRAB.gal.length - Math.min(TRAB.gal.length, L.g);
   const b = $('#verTodas');
@@ -680,11 +687,49 @@ async function carregarSite(){
     if (pares.length || gal.length) renderTrabalhos(pares.length ? pares : [PAR_SITE], gal);
   } catch (e) {}
 }
+// foto ampliada: setas (e teclado ou arrastar o dedo) passam pelas fotos da mesma parte da página
+let ZL = [], ZI = 0;
+function listaTrabalhos(){
+  const L = [];
+  TRAB.pares.forEach(p => { L.push({z: abs(p.antes), l: 'Antes – ' + (p.legenda || ''), a: 'Antes: ' + (p.legenda || '')});
+                            L.push({z: abs(p.depois), l: 'Depois – ' + (p.legenda || ''), a: 'Depois: ' + (p.legenda || '')}); });
+  TRAB.gal.forEach(g => L.push({z: abs(g.foto), l: g.legenda || '', a: g.legenda || 'Trabalho realizado'}));
+  return L;
+}
+function mostrarZoom(i){
+  ZI = (i + ZL.length) % ZL.length;
+  const f = ZL[ZI];
+  $('#zImg').src = f.z; $('#zImg').alt = f.a; $('#zLeg').textContent = f.l;
+  $('#zCont').textContent = ZL.length > 1 ? `${ZI + 1} / ${ZL.length}` : '';
+  $('#zAnt').hidden = $('#zProx').hidden = ZL.length < 2;
+  if (ZL.length > 1) new Image().src = ZL[(ZI + 1) % ZL.length].z;      // já carrega a próxima
+}
+function fecharZoom(){ try { $('#zoom').close(); } catch (er) { $('#zoom').removeAttribute('open'); } }
 document.addEventListener('click', e => {
+  if (e.target.id === 'zAnt') return mostrarZoom(ZI - 1);
+  if (e.target.id === 'zProx') return mostrarZoom(ZI + 1);
   const im = e.target.closest('[data-z]');
-  if (im) { $('#zImg').src = im.dataset.z; $('#zImg').alt = im.alt; $('#zLeg').textContent = im.dataset.l || '';
-    try { $('#zoom').showModal(); } catch (er) { $('#zoom').setAttribute('open', ''); } return; }
-  if (e.target.id === 'zFechar' || e.target.id === 'zoom') { try { $('#zoom').close(); } catch (er) { $('#zoom').removeAttribute('open'); } }
+  if (im && !im.closest('#zoom')) {
+    if (im.dataset.i != null) { ZL = listaTrabalhos(); ZI = +im.dataset.i; }
+    else { const grupo = [...(im.closest('section, .hero, header') || document).querySelectorAll('[data-z]')];
+           ZL = grupo.map(x => ({z: x.dataset.z, l: x.dataset.l || '', a: x.alt})); ZI = grupo.indexOf(im); }
+    mostrarZoom(ZI);
+    try { $('#zoom').showModal(); } catch (er) { $('#zoom').setAttribute('open', ''); }
+    return;
+  }
+  if (e.target.id === 'zFechar' || e.target.id === 'zoom') fecharZoom();
+});
+document.addEventListener('keydown', e => {
+  if (!$('#zoom').open) return;
+  if (e.key === 'ArrowLeft') mostrarZoom(ZI - 1);
+  if (e.key === 'ArrowRight') mostrarZoom(ZI + 1);
+});
+let zX = null;
+$('#zoom').addEventListener('touchstart', e => { zX = e.touches[0].clientX; }, {passive: true});
+$('#zoom').addEventListener('touchend', e => {
+  if (zX == null) return;
+  const dx = e.changedTouches[0].clientX - zX; zX = null;
+  if (Math.abs(dx) > 50 && ZL.length > 1) mostrarZoom(ZI + (dx < 0 ? 1 : -1));
 });
 
 document.addEventListener('click', e => {
