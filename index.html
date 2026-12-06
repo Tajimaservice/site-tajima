@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="versao" content="2026-12-06b">
+<meta name="versao" content="2026-12-06c">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tajima Service</title>
 <meta name="description" content="Tajima Service – Reparos e Reformas em São Paulo e Grande SP. Pintura residencial e comercial, reformas e drywall, marido de aluguel, elétrica e hidráulica, ar-condicionado, câmeras e alarmes. Agende uma visita técnica pelo WhatsApp.">
@@ -472,7 +472,7 @@ footer p{margin-bottom:4px}
       <h3>Tajima Service – Reparos e Reformas</h3>
       <p>Marcelo Yukio Tajima</p>
       <p>CNPJ 61.324.138/0001-30</p>
-      <p style="opacity:.55;font-size:12px">Versão 06/12/2026</p>
+      <p style="opacity:.55;font-size:12px">Versão 06/12/2026 (2)</p>
       <p>São Paulo e Grande SP</p>
       <p>Pix, dinheiro e cartão · Nota fiscal a pedido</p>
     </div>
@@ -760,7 +760,7 @@ function carrossel(id){
     c.ligado = true;
     let tm; t.addEventListener('scroll', () => { clearTimeout(tm); tm = setTimeout(() => marcar(id), 80); }, {passive: true});
     addEventListener('resize', () => marcar(id));
-    if (c.auto && !semMovimento) {
+    if (c.auto) {                       // com "reduzir movimento" troca sem animação
       const car = t.closest('.car');
       const parar = () => { c.pausa = true; }, voltar = () => { c.pausa = false; };
       ['mouseenter', 'focusin', 'touchstart'].forEach(ev => car.addEventListener(ev, parar, {passive: true}));
