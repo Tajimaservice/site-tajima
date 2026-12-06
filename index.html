@@ -146,9 +146,14 @@ nav a:hover{color:var(--ink);background:var(--card)}
 .slide{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
 .slide .dup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:3px;background:var(--line)}
 .slide .ph{position:relative;margin:0}
-.slide img{width:100%;height:clamp(280px,40vw,400px);object-fit:cover;display:block;cursor:zoom-in;background:var(--line)}
+#carTrab{--h:clamp(300px,42vw,440px);--hs:var(--h)}
+@media(max-width:600px){#carTrab{--h:230px;--hs:463px}.slide .dup{grid-template-columns:minmax(0,1fr)}}
+.slide .ph{overflow:hidden;background:#0b1430}
+.slide img{position:relative;width:100%;height:var(--h);object-fit:contain;display:block;cursor:zoom-in}
+.slide.um img{height:var(--hs)}
+.slide img.fundo{position:absolute;inset:0;height:100%;object-fit:cover;filter:blur(18px) brightness(.55);transform:scale(1.15);cursor:default;pointer-events:none}
 .slide .tag{left:8px;top:8px;font-size:14px;padding:4px 10px}
-.slide figcaption{padding:12px 16px;font-size:15px;color:var(--soft);min-height:47px}
+.slide figcaption{padding:12px 16px;font-size:15px;line-height:23px;color:var(--soft);min-height:47px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .seta{position:absolute;top:calc(50% - 46px);width:46px;height:46px;border-radius:50%;border:0;background:rgba(7,22,67,.78);color:#fff;font-size:26px;line-height:1;cursor:pointer;display:grid;place-items:center;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 .seta:hover{background:var(--navy)}
 .seta:focus-visible,.pontos button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
@@ -783,10 +788,10 @@ const PAR_SITE = {antes:'img/antes.jpg', depois:'img/depois.jpg', legenda:'Trata
 const TRAB = {pares:[], gal:[]};
 function renderTrabalhos(pares, gal){ TRAB.pares = pares; TRAB.gal = gal; desenharTrabalhos(); }
 function desenharTrabalhos(){
-  const fig = (src, i, l, alt, tag) => `<div class="ph"><img src="${esc(abs(src))}" alt="${esc(alt)}" loading="lazy" data-z="${esc(abs(src))}" data-i="${i}" data-l="${esc(l)}">${tag || ''}</div>`;
-  const slides = TRAB.pares.map((p, i) => `<figure class="slide"><div class="dup">${fig(p.antes, 2*i, 'Antes – ' + (p.legenda || ''), 'Antes: ' + (p.legenda || 'obra'), '<span class="tag a">Antes</span>')}${fig(p.depois, 2*i+1, 'Depois – ' + (p.legenda || ''), 'Depois: ' + (p.legenda || 'obra'), '<span class="tag d">Depois</span>')}</div>${p.legenda ? `<figcaption>${esc(p.legenda)}</figcaption>` : ''}</figure>`);
+  const fig = (src, i, l, alt, tag) => `<div class="ph"><img class="fundo" src="${esc(abs(src))}" alt="" aria-hidden="true" loading="lazy"><img src="${esc(abs(src))}" alt="${esc(alt)}" loading="lazy" data-z="${esc(abs(src))}" data-i="${i}" data-l="${esc(l)}">${tag || ''}</div>`;
+  const slides = TRAB.pares.map((p, i) => `<figure class="slide"><div class="dup">${fig(p.antes, 2*i, 'Antes – ' + (p.legenda || ''), 'Antes: ' + (p.legenda || 'obra'), '<span class="tag a">Antes</span>')}${fig(p.depois, 2*i+1, 'Depois – ' + (p.legenda || ''), 'Depois: ' + (p.legenda || 'obra'), '<span class="tag d">Depois</span>')}</div><figcaption>${esc(p.legenda || '')}</figcaption></figure>`);
   const base = 2 * TRAB.pares.length;
-  TRAB.gal.forEach((g, i) => slides.push(`<figure class="slide um">${fig(g.foto, base + i, g.legenda || '', g.legenda || 'Trabalho realizado')}${g.legenda ? `<figcaption>${esc(g.legenda)}</figcaption>` : ''}</figure>`));
+  TRAB.gal.forEach((g, i) => slides.push(`<figure class="slide um">${fig(g.foto, base + i, g.legenda || '', g.legenda || 'Trabalho realizado')}<figcaption>${esc(g.legenda || '')}</figcaption></figure>`));
   $('#trilhoTrab').innerHTML = slides.join('');
   $('#trilhoTrab').scrollLeft = 0;
   carrossel('trab');
