@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tajima Service – Reparos e Reformas","telephone":"+55 11 97785-3860","email":"tajimaservice@outlook.com","areaServed":["São Paulo - SP","Grande São Paulo"],"paymentAccepted":"Pix, dinheiro, cartão de débito e crédito","sameAs":["https://www.instagram.com/tajimaservice/"],"image":"https://www.tajimaservice.com.br/img/logo.jpg","url":"https://www.tajimaservice.com.br/"}
+{"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Tajima Service – Reparos e Reformas","telephone":"+55 11 97785-3860","email":"tajimaservice@outlook.com","areaServed":["São Paulo - SP","Grande São Paulo"],"paymentAccepted":"Pix, dinheiro, cartão de débito e crédito","sameAs":["https://www.instagram.com/tajimaservice/","https://www.google.com/maps/place/?q=place_id:ChIJO2vPmj8YeEERzm2hZL9Z1ms"],"image":"https://www.tajimaservice.com.br/img/logo.jpg","url":"https://www.tajimaservice.com.br/"}
 </script>
 <style>
 /* VOICE occasion: a trade business site, confident and practical
@@ -48,6 +48,16 @@ p{margin:0}
 .btn.ghost:hover{background:rgba(255,255,255,.1)}
 .btn.zap{background:#1fa855;color:#fff}
 .btn svg{width:20px;height:20px;flex:none}
+.estrelas{color:#f5b301;letter-spacing:2px}
+.gnota{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#fff;font-weight:700;text-decoration:none;font-size:15px}
+.gnota:hover{text-decoration:underline}
+.aval{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,36px)}
+.aval .nota{font-size:clamp(48px,8vw,72px);font-weight:900;line-height:1;text-align:center}
+.aval .nota .estrelas{display:block;font-size:22px;margin-top:6px}
+.aval .nota small{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-top:6px}
+.aval h2{margin-top:0}
+.aval .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+@media(max-width:640px){.aval{grid-template-columns:1fr;text-align:center}.aval .ctas{justify-content:center}}
 /* header */
 header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;gap:20px;max-width:1180px;margin:0 auto;padding:8px max(5vw,16px)}
@@ -223,7 +233,7 @@ footer p{margin-bottom:4px}
   <div class="bar">
     <a class="logo" href="#inicio" aria-label="Tajima Service – início"><img src="img/logo.jpg" alt="Tajima Service – Reparos e Reformas" width="58" height="46"></a>
     <nav aria-label="Seções">
-      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab">Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#duvidas">Dúvidas</a><a href="#empresas">Empresas</a>
+      <a href="#servicos">Serviços</a><a href="#trabalhos" id="navTrab">Trabalhos</a><a href="#projetos">Projetos 3D</a><a href="#como">Como funciona</a><a href="#avaliacoes">Avaliações</a><a href="#duvidas">Dúvidas</a><a href="#empresas">Empresas</a>
     </nav>
     <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita</a>
   </div>
@@ -237,6 +247,7 @@ footer p{margin-bottom:4px}
       <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita técnica</a>
       <a class="btn ghost" id="zapHero" href="https://wa.me/5511977853860" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a>
     </div>
+    <a class="gnota" href="https://www.google.com/maps/place/?q=place_id:ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span>Nota 5,0 no Google · ver avaliações</a>
     <div class="pair">
       <figure><img id="hA" data-z="img/antes.jpg" data-l="Antes – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/antes.jpg" alt="Quarto com mofo e manchas nas paredes e no teto, antes do serviço" width="1072" height="670"><span class="tag a">Antes</span></figure>
       <figure><img id="hD" data-z="img/depois.jpg" data-l="Depois – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/depois.jpg" alt="O mesmo quarto depois do tratamento do mofo e da pintura nova" width="1072" height="670"><span class="tag d">Depois</span></figure>
@@ -260,6 +271,23 @@ footer p{margin-bottom:4px}
     <div class="pares" id="pares"></div>
     <div class="gal" id="gal"></div>
     <div class="mais"><button type="button" class="btn linha" id="verTodas" hidden></button></div>
+  </div>
+</section>
+
+<section class="band" id="avaliacoes">
+  <div class="wrap">
+    <div class="aval">
+      <div class="nota">5,0<span class="estrelas" aria-label="5 de 5 estrelas">★★★★★</span><small>no Google</small></div>
+      <div>
+        <h2>O que os clientes dizem</h2>
+        <p class="lead">Mais de 40 avaliações de clientes de casas, apartamentos e condomínios. Leia no Google o que acharam do nosso trabalho.</p>
+        <p>Já fizemos um serviço para você? Sua avaliação ajuda muito outras pessoas a nos encontrarem.</p>
+        <div class="ctas">
+          <a class="btn sun" href="https://www.google.com/maps/place/?q=place_id:ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener">Ver avaliações no Google</a>
+          <a class="btn linha" href="https://search.google.com/local/writereview?placeid=ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★</span>Deixar minha avaliação</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -398,6 +426,7 @@ footer p{margin-bottom:4px}
       <p>WhatsApp: <a href="https://wa.me/5511977853860" target="_blank" rel="noopener">(11) 97785-3860</a></p>
       <p>E-mail: <a href="mailto:tajimaservice@outlook.com">tajimaservice@outlook.com</a></p>
       <p>Instagram: <a href="https://www.instagram.com/tajimaservice/" target="_blank" rel="noopener">@tajimaservice</a></p>
+      <p>Google: <a href="https://www.google.com/maps/place/?q=place_id:ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener">ver avaliações</a> · <a href="https://search.google.com/local/writereview?placeid=ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener">avaliar</a></p>
     </div>
   </div>
 </footer>
