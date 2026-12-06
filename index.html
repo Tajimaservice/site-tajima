@@ -290,7 +290,7 @@ footer p{margin-bottom:4px}
       <a class="btn sun" href="#agendar"><svg><use href="#cal"/></svg>Agendar visita técnica</a>
       <a class="btn ghost" id="zapHero" href="https://wa.me/5511977853860" target="_blank" rel="noopener"><svg><use href="#zap"/></svg>Chamar no WhatsApp</a>
     </div>
-    <a class="gnota" href="https://www.google.com/maps/search/?api=1&amp;query=Tajima%20Service%20Reparos%20e%20Reformas&amp;query_place_id=ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span>Nota <span id="gNotaHero">5,0</span> no Google · ver avaliações</a>
+    <a class="gnota" href="https://www.google.com/maps/search/?api=1&amp;query=Tajima%20Service%20Reparos%20e%20Reformas&amp;query_place_id=ChIJO2vPmj8YeEERzm2hZL9Z1ms" target="_blank" rel="noopener"><span class="estrelas" aria-hidden="true">★★★★★</span><span>Nota <span id="gNotaHero">5,0</span> no Google · ver avaliações</span></a>
     <div class="pair">
       <figure><img id="hA" data-z="img/antes.jpg" data-l="Antes – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/antes.jpg" alt="Quarto com mofo e manchas nas paredes e no teto, antes do serviço" width="1072" height="670"><span class="tag a">Antes</span></figure>
       <figure><img id="hD" data-z="img/depois.jpg" data-l="Depois – Tratamento de mofo, correção das paredes e pintura completa de um quarto." src="img/depois.jpg" alt="O mesmo quarto depois do tratamento do mofo e da pintura nova" width="1072" height="670"><span class="tag d">Depois</span></figure>
@@ -339,7 +339,7 @@ footer p{margin-bottom:4px}
         <div class="trilho" id="trilhoRev" aria-live="off"></div>
       </div>
       <div class="navcar"><button type="button" class="seta ant" data-car="rev" data-dir="-1" aria-label="Avaliação anterior">‹</button><div class="pontos" id="pontosRev"></div><button type="button" class="seta prox" data-car="rev" data-dir="1" aria-label="Próxima avaliação">›</button></div>
-      <p class="fonte">Avaliações do Google, atualizadas automaticamente.</p>
+      <p class="fonte" id="revFonte">Avaliações do Google, atualizadas automaticamente.</p>
     </div>
   </div>
 </section>
@@ -836,6 +836,7 @@ async function carregarAvaliacoes(){
         <span class="estrelas" aria-label="${n} de 5 estrelas">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>
         <p class="txt">${esc(a.texto)}</p>${https(a.link) ? `<a class="mais-g" href="${esc(a.link)}" target="_blank" rel="noopener">Ler no Google</a>` : ''}</article>`;
     }).join('');
+    if (j.ordem === 'recentes') $('#revFonte').textContent = 'Avaliações mais recentes do Google, atualizadas automaticamente.';
     $('#rev').hidden = false;
     carrossel('rev');
   } catch (e) {}
